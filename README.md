@@ -42,11 +42,12 @@ Mitigation code covers DP-SGD, dropout, L2 regularization, update sparsification
 ## Repository contents
 
 - [`src/`](src/) contains dataset loading, task models, federated training, attack evaluation, mitigations, metrics, and result storage
-- [`artifacts/`](artifacts/) contains the CelebA identity metadata file
+| [`configs/`](configs/) | Reference configurations for Census-Income (KDD) and CelebA |
+| [`artifacts/`](artifacts/) | CelebA identity metadata |
 
 
 ## Dependencies
 
 The source uses NumPy, pandas, SciPy, scikit-learn, PyYAML, PyTorch, Flower, and Opacus. Flower simulation uses a Ray backend.
 
-The code uses Python 3.10+ syntax and Flower's `flwr.serverapp.strategy` API.
+Dependency versions are recorded in `requirements.lock.txt`.
