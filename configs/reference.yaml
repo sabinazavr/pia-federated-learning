@@ -1,0 +1,48 @@
+# reference settings for Census-Income (KDD)
+# vary one factor at a time for controlled comparisons
+# omitted fields use defaults from config.py
+
+name: reference
+
+data:
+  dataset: census_kdd          # 299,285 raw records
+  task: income                 # binary income classification
+  property: sex                # proportion of female records per client
+  prevalence_high: 0.8
+  prevalence_low: 0.2
+  dirichlet_alpha: 0.5          # lower values request more uneven task-label proportions
+  data_root: ./data
+
+  # split before constructing clients
+  # keep these fractions fixed when comparing runs on the same data
+  client_pool_frac: 0.45
+  auxiliary_pool_frac: 0.35
+  task_val_frac: 0.10
+  held_out_test_frac: 0.10
+
+  partition_mode: property
+
+  drop_duplicates: true        # remove repeated feature rows before splitting
+  min_category_count: 0        # zero keeps all categorical values
+
+fl:
+  num_clients: 10
+  participation_rate: 1.0
+  num_rounds: 50
+  local_epochs: 1
+  batch_size: 64
+  algorithm: fedavg
+  attack_eval_rounds: [1, 5, 10, 25, 50]
+
+attack:
+  role: server_per_client
+  coalition_size: 1
+  num_shadow_clients: 200
+  attack_model: logreg   # primary classifier evaluated alongside an MLP
+
+mitigation:
+  kind: none
+
+eval:
+  seeds: [0, 1, 2, 3, 4]     # complete seed set for this configuration
+  results_dir: ./results

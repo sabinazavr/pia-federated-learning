@@ -1,0 +1,49 @@
+# reference settings for CelebA with per-client server access
+# omitted fields use defaults from config.py
+name: celeba_reference
+
+data:
+  dataset: celeba
+  task: Smiling                # binary smile detection
+  property: sex                # proportion of female records, derived from Male
+  prevalence_high: 0.8
+  prevalence_low: 0.2
+  # reduce variation in requested task-label proportions across clients
+  dirichlet_alpha: 100.0
+  data_root: ./data
+
+  # split before constructing clients
+  # keep these fractions fixed when comparing runs on the same data
+  client_pool_frac: 0.45
+  auxiliary_pool_frac: 0.35
+  task_val_frac: 0.10
+  held_out_test_frac: 0.10
+
+  drop_duplicates: false
+  min_category_count: 0
+  partition_mode: property
+  shadow_mode: property
+  # draw shadows in groups so their task-label proportions can vary
+  shadow_label_matched: true
+
+fl:
+  num_clients: 10
+  participation_rate: 1.0
+  num_rounds: 50
+  local_epochs: 2
+  batch_size: 64
+  algorithm: fedavg
+  attack_eval_rounds: [1, 10, 25, 50]  # checkpoints combined into each attack feature vector
+
+attack:
+  role: server_per_client
+  coalition_size: 1
+  num_shadow_clients: 120
+  attack_model: logreg
+
+mitigation:
+  kind: none
+
+eval:
+  seeds: [0, 1, 2, 3, 4]     # complete seed set for this configuration
+  results_dir: ./results
