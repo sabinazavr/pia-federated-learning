@@ -15,7 +15,7 @@ def scores_of(record: dict, model: str) -> list[float]:
     Raise KeyError if neither format contains scores
     """
     aware_key = f"scores_{model}"
-    if aware_key in record:                       # aware format from harnesses/_aware.py
+    if aware_key in record:                       
         return list(record[aware_key])
     by_model = record.get("attack_by_model") or {}
     entry = by_model.get(model) or {}
