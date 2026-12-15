@@ -42,8 +42,8 @@ Mitigation code covers DP-SGD, dropout, L2 regularization, update sparsification
 ## Repository contents
 
 - [`src/`](src/) contains dataset loading, task models, federated training, attack evaluation, mitigations, metrics, and result storage
-| [`configs/`](configs/) | Reference configurations for Census-Income (KDD) and CelebA |
-| [`artifacts/`](artifacts/) | CelebA identity metadata |
+- [`configs/`](configs/) | Reference configurations for Census-Income (KDD) and CelebA |
+- [`artifacts/`](artifacts/) | CelebA identity metadata |
 
 
 ## Dependencies
